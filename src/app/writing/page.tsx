@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { formatDate, getPosts, getSeries } from "@/lib/writing";
@@ -79,17 +80,25 @@ export default function WritingPage() {
                 .filter((post) => post.date.startsWith(year))
                 .map((post) => (
                   <Link key={post.slug} href={`/writing/${post.slug}`} className="entry">
-                    <span className="meta">
-                      <span className="num" title={formatDate(post.date)}>
-                        {shortDate(post.date)}
+                    {post.image && (
+                      <span className="entry-thumb">
+                        {/* Decorative here: the title next to it already names the post */}
+                        <Image src={post.image} alt="" fill sizes="96px" />
                       </span>
-                      <span className="tagline" style={{ "--c": "var(--brand)" } as CSSProperties}>
-                        {post.type}
+                    )}
+                    <span className="entry-text">
+                      <span className="meta">
+                        <span className="num" title={formatDate(post.date)}>
+                          {shortDate(post.date)}
+                        </span>
+                        <span className="tagline" style={{ "--c": "var(--brand)" } as CSSProperties}>
+                          {post.type}
+                        </span>
+                        <span>{post.readingMinutes} min read</span>
                       </span>
-                      <span>{post.readingMinutes} min read</span>
+                      <b>{post.title}</b>
+                      <p>{post.summary}</p>
                     </span>
-                    <b>{post.title}</b>
-                    <p>{post.summary}</p>
                   </Link>
                 ))}
             </div>
