@@ -17,7 +17,7 @@ function apply(theme: Theme) {
 /** Runs in <head> before the page paints, so the page never flashes the other theme. */
 export const themeScript = `(function(){try{var t=localStorage.getItem('theme');var r=document.documentElement;if(t==='light'||t==='dark')r.dataset.theme=t;var d=t==='dark'||((!t||t==='system')&&matchMedia('(prefers-color-scheme: dark)').matches);r.classList.toggle('dark',d);}catch(e){}})();`;
 
-const icons: Record<Theme, JSX.Element> = {
+const icons: Record<Theme, React.JSX.Element> = {
   system: (
     <>
       <circle cx="12" cy="12" r="9" />

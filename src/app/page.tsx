@@ -17,7 +17,7 @@ const socialIcons = {
   GitHub: <FaGithub aria-hidden="true" />,
   LinkedIn: <FaLinkedin aria-hidden="true" />,
   Email: <Icon name="mail" />,
-} as Record<string, JSX.Element>;
+} as Record<string, React.JSX.Element>;
 
 export default function Home() {
   const posts = getPosts().slice(0, 3);
