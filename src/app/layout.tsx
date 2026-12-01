@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import TopNav from "@/components/TopNav";
 import { themeScript } from "@/components/ThemeButton";
@@ -51,6 +52,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <TopNav />
           {children}
         </div>
+        {/* Vercel Web Analytics: page views, no cookies. */}
+        <Analytics />
       </body>
     </html>
   );
