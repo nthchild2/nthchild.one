@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { Badge, CALL_URL, Icon } from "@/components/kit";
-import { initial, PostRow, RoleRow } from "@/components/Rows";
+import { initial, PackageRow, PostRow, RoleRow } from "@/components/Rows";
+import { openSource } from "@/data/openSource";
 import { projects, socialLinks } from "@/data/projects";
 import { getPosts } from "@/lib/writing";
 
@@ -119,6 +120,18 @@ export default function Home() {
           <div className="stack">
             {projects.map((p) => (
               <RoleRow key={p.slug} project={p} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Open source ── */}
+      <section id="open-source" className="block">
+        <h3>Open source</h3>
+        <div className="surface">
+          <div className="stack">
+            {openSource.map((pkg) => (
+              <PackageRow key={pkg.name} pkg={pkg} />
             ))}
           </div>
         </div>

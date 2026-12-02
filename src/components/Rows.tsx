@@ -1,5 +1,6 @@
 // Rows that open one thing: a role or a post, drawn as the kit's row links.
 import Link from "next/link";
+import type { OpenSourcePackage } from "@/data/openSource";
 import type { Project } from "@/data/projects";
 import { formatDate, type PostMeta } from "@/lib/writing";
 import { Badge } from "./kit";
@@ -23,6 +24,23 @@ export function RoleRow({ project }: { project: Project }) {
       </div>
       <em aria-hidden="true">›</em>
     </Link>
+  );
+}
+
+/** Opens the package's page on its registry, in a new tab. */
+export function PackageRow({ pkg }: { pkg: OpenSourcePackage }) {
+  return (
+    <a className="rowlink" href={pkg.href} target="_blank" rel="noopener noreferrer">
+      <Badge icon="code" color="var(--brand)" large />
+      <div>
+        <span className="rowtop">
+          <b>{pkg.name}</b>
+          <span>{pkg.registry}</span>
+        </span>
+        <p>{pkg.summary}</p>
+      </div>
+      <em aria-hidden="true">›</em>
+    </a>
   );
 }
 
